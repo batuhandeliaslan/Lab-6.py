@@ -1,0 +1,122 @@
+import math
+
+def circle_area(radius):
+    if radius <= 0:
+        raise ValueError("Radius must be positive.")
+    return math.pi * radius ** 2
+
+def circle_perimeter(radius):
+    if radius <= 0:
+        raise ValueError("Radius must be positive.")
+    return 2 * math.pi * radius
+
+def rectangle_area(width, height):
+    if width <= 0 or height <= 0:
+        raise ValueError("Dimensions must be positive.")
+    return width * height
+
+def rectangle_perimeter(width, height):
+    if width <= 0 or height <= 0:
+        raise ValueError("Dimensions must be positive.")
+    return 2 * (width + height)
+
+def triangle_area(base, height):
+    if base <= 0 or height <= 0:
+        raise ValueError("Dimensions must be positive.")
+    return 0.5 * base * height
+
+def remove_duplicates(data_list):
+    return list(set(data_list))
+
+def strip_whitespaces(string_list):
+    return [s.strip() for s in string_list]
+
+def calculate_mean(num_list):
+    return sum(num_list) / len(num_list)
+
+def find_maximum(num_list):
+    return max(num_list)
+
+def find_minimum(num_list):
+    return min(num_list)
+
+def shape_calculator():
+    print("\n--- SHAPE CALCULATOR ---")
+    shape = input("Enter shape (circle, rectangle, triangle): ").lower()
+    operation = input("Enter operation (area, perimeter): ").lower()
+
+    try:
+        if shape == "circle":
+            r = float(input("Enter radius: "))
+            if operation == "area":
+                result = circle_area(r)
+            elif operation == "perimeter":
+                result = circle_perimeter(r)
+            else:
+                raise ValueError("Invalid operation.")
+
+        elif shape == "rectangle":
+            w = float(input("Enter width: "))
+            h = float(input("Enter height: "))
+            if operation == "area":
+                result = rectangle_area(w, h)
+            elif operation == "perimeter":
+                result = rectangle_perimeter(w, h)
+            else:
+                raise ValueError("Invalid operation.")
+
+        elif shape == "triangle":
+            b = float(input("Enter base: "))
+            h = float(input("Enter height: "))
+            if operation == "area":
+                result = triangle_area(b, h)
+            else:
+                raise ValueError("Triangle only supports area.")
+
+        else:
+            raise ValueError("Invalid shape.")
+
+        print("Result:", round(result, 2))
+
+    except Exception as e:
+        print("Error:", e)
+
+def data_analyzer():
+    print("\n--- DATA ANALYZER ---")
+    user_input = input("Enter comma-separated numbers: ")
+
+    try:
+        str_list = user_input.split(",")
+        str_list = strip_whitespaces(str_list)
+        num_list = [float(x) for x in str_list]
+        num_list = remove_duplicates(num_list)
+
+        print("Cleaned data:", num_list)
+        print("Mean:", round(calculate_mean(num_list), 2))
+        print("Maximum:", find_maximum(num_list))
+        print("Minimum:", find_minimum(num_list))
+
+    except:
+        print("Data Error: Please enter only numbers separated by commas.")
+
+def main():
+    while True:
+        print("\n===== MENU =====")
+        print("1. Shape Calculator")
+        print("2. Data Analyzer")
+        print("3. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            shape_calculator()
+        elif choice == "2":
+            data_analyzer()
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice.")
+
+if __name__ == "__main__":
+    main()
